@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* ============================================================
+   PROFE — Sistema de diseño
+   Concepto: cuaderno de ingeniería (cuadrícula + notación + resaltador)
+   ============================================================ */
+
+:root {
+  /* --- Paleta --- */
+  --p-tinta:       #101B33; /* azul tinta: texto, fondos oscuros */
+  --p-indigo:      #3B4FE4; /* acción principal: botones, enlaces */
+  --p-indigo-osc:  #2E3EB8; /* hover del principal */
+  --p-resaltador:  #FFD447; /* acento: subrayados, marcas */
+  --p-aprobado:    #12B886; /* estados correctos, validaciones */
+  --p-papel:       #F5F7FB; /* fondo general (frío, no crema) */
+  --p-grafito:     #5B6C8A; /* texto secundario */
+  --p-linea:       #DCE3F0; /* bordes y cuadrícula */
+
+  /* --- Tipografía --- */
+  --p-display: 'Space Grotesk', system-ui, sans-serif;
+  --p-texto:   'IBM Plex Sans', system-ui, sans-serif;
+  --p-mono:    'IBM Plex Mono', ui-monospace, monospace;
+
+  /* --- Forma --- */
+  --p-radio: 14px;
+  --p-sombra: 0 10px 30px rgba(16, 27, 51, .08);
+}
+
+/* ---------- Base ---------- */
+body {
+  font-family: var(--p-texto);
+  color: var(--p-tinta);
+  background-color: var(--p-papel);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .p-display {
+  font-family: var(--p-display);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+}
+
+.p-lead { color: var(--p-grafito); font-size: 1.075rem; line-height: 1.65; }
+.p-tinta { color: var(--p-tinta); }
+.p-grafito { color: var(--p-grafito); }
+
+/* ---------- Cuadrícula: la textura de la marca ---------- */
+.p-cuadricula {
+  background-color: var(--p-papel);
+  background-image:
+    linear-gradient(var(--p-linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--p-linea) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.p-cuadricula-oscura {
+  background-color: var(--p-tinta);
+  background-image:
+    linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: #fff;
+}
+
+/* ---------- Firma: trazo de resaltador ---------- */
+.p-marcador {
+  background-image: linear-gradient(
+    180deg,
+    transparent 55%,
+    var(--p-resaltador) 55%,
+    var(--p-resaltador) 92%,
+    transparent 92%
+  );
+  padding-inline: .12em;
+}
+
+/* ---------- Etiqueta mono (eyebrow) ---------- */
+.p-etiqueta {
+  font-family: var(--p-mono);
+  font-size: .78rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--p-grafito);
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+}
+.p-etiqueta::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  background: var(--p-indigo);
+}
+.p-cuadricula-oscura .p-etiqueta { color: rgba(255,255,255,.7); }
+.p-cuadricula-oscura .p-etiqueta::before { background: var(--p-resaltador); }
+
+/* ---------- Botones ---------- */
+.p-btn {
+  font-family: var(--p-texto);
+  font-weight: 600;
+  border-radius: 10px;
+  padding: .7rem 1.4rem;
+  border: 1px solid transparent;
+  transition: transform .15s ease, background-color .15s ease;
+}
+.p-btn:active { transform: translateY(1px); }
+
+.p-btn-principal { background: var(--p-indigo); color: #fff; }
+.p-btn-principal:hover { background: var(--p-indigo-osc); color: #fff; }
+
+.p-btn-linea { background: transparent; color: var(--p-tinta); border-color: var(--p-linea); }
+.p-btn-linea:hover { border-color: var(--p-tinta); color: var(--p-tinta); }
+
+.p-cuadricula-oscura .p-btn-linea { color: #fff; border-color: rgba(255,255,255,.3); }
+.p-cuadricula-oscura .p-btn-linea:hover { border-color: #fff; color: #fff; }
+
+/* ---------- Tarjetas ---------- */
+.p-tarjeta {
+  background: #fff;
+  border: 1px solid var(--p-linea);
+  border-radius: var(--p-radio);
+  padding: 1.6rem;
+  height: 100%;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.p-tarjeta:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--p-sombra);
+  border-color: var(--p-indigo);
+}
+.p-tarjeta h3 { font-size: 1.1rem; margin-bottom: .5rem; }
+.p-tarjeta p { color: var(--p-grafito); font-size: .95rem; margin-bottom: 0; }
+
+/* Numeración de pasos: es una secuencia real, por eso se numera */
+.p-paso-num {
+  font-family: var(--p-mono);
+  font-size: .85rem;
+  color: var(--p-indigo);
+  display: block;
+  margin-bottom: .9rem;
+}
+
+/* Código / apunte del héroe */
+.p-apunte {
+  background: #fff;
+  border: 1px solid var(--p-linea);
+  border-left: 4px solid var(--p-resaltador);
+  border-radius: var(--p-radio);
+  padding: 1.5rem 1.6rem;
+  font-family: var(--p-mono);
+  font-size: .92rem;
+  color: var(--p-tinta);
+  box-shadow: var(--p-sombra);
+}
+.p-apunte .p-anotacion { color: var(--p-grafito); }
+.p-apunte .p-ok { color: var(--p-aprobado); }
+
+/* ---------- Formulario ---------- */
+.p-formulario {
+  background: #fff;
+  border: 1px solid var(--p-linea);
+  border-left: 5px solid var(--p-resaltador); /* margen del cuaderno */
+  border-radius: var(--p-radio);
+  padding: 2rem;
+  box-shadow: var(--p-sombra);
+}
+.p-formulario .form-label {
+  font-size: .88rem;
+  font-weight: 600;
+  color: var(--p-tinta);
+  margin-bottom: .35rem;
+}
+.p-formulario .form-control,
+.p-formulario .form-select {
+  border: 1px solid var(--p-linea);
+  border-radius: 10px;
+  padding: .65rem .85rem;
+  font-size: .95rem;
+  background-color: #fff;
+}
+.p-formulario .form-control:focus,
+.p-formulario .form-select:focus {
+  border-color: var(--p-indigo);
+  box-shadow: 0 0 0 3px rgba(59, 79, 228, .15);
+}
+.p-formulario .form-text { color: var(--p-grafito); font-size: .8rem; }
+.p-contador {
+  font-family: var(--p-mono);
+  font-size: .78rem;
+  color: var(--p-grafito);
+}
+
+/* ---------- Acordeón (FAQ) ---------- */
+.p-faq .accordion-item { border: 1px solid var(--p-linea); border-radius: var(--p-radio); margin-bottom: .75rem; overflow: hidden; }
+.p-faq .accordion-button { font-family: var(--p-display); font-weight: 600; color: var(--p-tinta); background: #fff; }
+.p-faq .accordion-button:not(.collapsed) { background: #fff; color: var(--p-indigo); box-shadow: none; }
+.p-faq .accordion-button:focus { box-shadow: 0 0 0 3px rgba(59, 79, 228, .15); }
+.p-faq .accordion-body { color: var(--p-grafito); }
+
+/* ---------- Accesibilidad ---------- */
+:focus-visible { outline: 3px solid var(--p-indigo); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+  .p-tarjeta:hover { transform: none; }
+}
+
+/* ---------- Ritmo vertical ---------- */
+.p-seccion { padding-block: 5rem; }
+@media (max-width: 767.98px) {
+  .p-seccion { padding-block: 3.25rem; }
+}
